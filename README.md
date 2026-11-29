@@ -36,6 +36,8 @@
 
 The console and the computer must be on the same network. Go on track: the dashboard fills in by itself.
 
+For the AI engineer, create **your own** free keys and paste them into the app: see [Your own API keys](#your-own-api-keys).
+
 No console at hand? `npm run demo` starts Pit Wall with a race simulator.
 
 ## What you need for each feature
@@ -45,14 +47,32 @@ Everything in the dashboard works with Node.js alone. The AI engineer and the vo
 | Feature | What it needs | How |
 |---|---|---|
 | Dashboard, strategy maths, corner coach, energy, history, spoken rule-based alerts | nothing | — |
-| Engineer answers to your questions | free **Gemini** key and/or free **Groq** key | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) · [console.groq.com/keys](https://console.groq.com/keys), paste them in **Radio → settings** |
+| Engineer answers to your questions | **your own** free **Gemini** and/or **Groq** key (see [Your own API keys](#your-own-api-keys)) | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) · [console.groq.com/keys](https://console.groq.com/keys) |
 | Lap-by-lap analysis, decisive strategy calls, end-of-session debrief | **Claude Code** signed in to your Claude subscription (best), otherwise Gemini/Groq | [claude.com/claude-code](https://claude.com/claude-code) — the app finds the `claude` command by itself |
-| Push-to-talk with a wheel/controller button | **ffmpeg** and a Groq key (speech-to-text) | macOS `brew install ffmpeg` · Windows `winget install Gyan.FFmpeg` · Linux `sudo apt install ffmpeg` |
+| Push-to-talk with a wheel/controller button | **ffmpeg** and your Groq key (speech-to-text) | macOS `brew install ffmpeg` · Windows `winget install Gyan.FFmpeg` · Linux `sudo apt install ffmpeg` |
 | Offline speech-to-text (fallback) | whisper.cpp + model (~575 MB) | `npm run setup-whisper` |
 | Engineer voice | the system voice | macOS `say`, Windows speech voices, Linux `speech-dispatcher`/`espeak-ng` (`sudo apt install speech-dispatcher espeak-ng`) |
 | Natural AI voice (optional) | Mac with Apple Silicon, Python 3 | `npm run setup-voice` (Qwen3-TTS, ~1.5 GB download, runs locally) |
 
 Tips for a better system voice: on macOS download a **Premium** or **Enhanced** voice (System Settings → Accessibility → Spoken Content → System voice → Manage Voices); on Windows add a voice in Settings → Time & language → Speech. Pit Wall picks the best installed voice for your language.
+
+## Your own API keys
+
+**Pit Wall does not include any API key.** Every user creates their own free keys and pastes them into their own copy of the app. Keys are personal: never share them and never publish your `settings.json`.
+
+Without keys you still get the full dashboard, strategy maths, corner coach, energy analysis, history and the spoken rule-based alerts. The keys only enable the AI engineer:
+
+| Key | What it enables | Cost | Where to get it |
+|---|---|---|---|
+| **Gemini** (Google) | answers to your questions; analysis, strategy and debrief as fallback | free tier | [aistudio.google.com/apikey](https://aistudio.google.com/apikey), sign in with a Google account → *Create API key* |
+| **Groq** | speech-to-text for voice questions; fallback for everything else | free tier | [console.groq.com/keys](https://console.groq.com/keys), create an account → *Create API Key* |
+| **Claude Code** (optional) | best lap analysis, strategy calls and debrief | uses **your own** Claude subscription, no API key | install [Claude Code](https://claude.com/claude-code) and sign in once with `claude` in a terminal |
+
+**Where to paste them:** in the dashboard open the **Radio** panel → **Engineer: key, model and voice**, paste the key in *Gemini key* or *Groq key* and press **Save**. Alternatively start Pit Wall with the environment variables `GEMINI_API_KEY` and `GROQ_API_KEY`.
+
+**Where they are stored:** only in `settings.json` inside your Pit Wall folder. They are never sent to the browser or anywhere else except the provider they belong to, and `settings.json` is excluded from git.
+
+**Limits:** free tiers have per-account daily and per-minute limits (each user has their own). Pit Wall tracks your usage and switches model when one is exhausted; you see the counts in Radio → settings. The limits are set by Google and Groq and can change.
 
 ## What you get
 

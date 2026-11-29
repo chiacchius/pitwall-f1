@@ -89,7 +89,7 @@ async function loadSetup() {
   const row = (ok, label, help) => `<li class="${ok ? 'ok' : 'todo'}"><span class="mark">${ok ? '✓' : '○'}</span><span>${label}${!ok && help ? `<span class="muted"> · ${help}</span>` : ''}</span></li>`;
   const items = [
     row(true, t('Dashboard, strategia, coach delle curve e Storico')),
-    row(st.gemini || st.groq, t('Risposte dell\'ingegnere alle domande'), t('chiave gratuita Gemini o Groq in Radio → impostazioni')),
+    row(st.gemini || st.groq, t('Risposte dell\'ingegnere alle domande'), t('la tua chiave gratuita Gemini o Groq (si crea in un minuto) in Radio → impostazioni')),
     row(st.claude || st.gemini || st.groq, t('Analisi di ogni giro e decisioni di strategia con l\'AI'), t('Claude Code, oppure una chiave Gemini o Groq')),
     row(st.ffmpeg.ok && st.groq, t('Domande a voce con un tasto del volante'), [!st.ffmpeg.ok && t('installa ffmpeg: {cmd}', { cmd: `<code>${esc(st.ffmpeg.hint)}</code>` }), !st.groq && t('chiave Groq per la trascrizione')].filter(Boolean).join(' · ')),
     row(!!st.tts.name, t('Voce dell\'ingegnere'), st.platform === 'linux' ? t('installa una sintesi vocale: {cmd}', { cmd: '<code>sudo apt install speech-dispatcher espeak-ng</code>' }) : ''),

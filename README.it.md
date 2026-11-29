@@ -23,7 +23,7 @@ Funziona su **macOS, Windows e Linux**, in **italiano o inglese** (selettore in 
    - oppure, da un terminale nella cartella: `npm start`.
 4. La dashboard si apre da sola su **http://localhost:8080**. Il terminale mostra anche l'indirizzo da usare da tablet o da un altro computer della stessa rete (es. `http://192.168.1.20:8080`).
 
-Al primo avvio l'app scarica i nomi ufficiali delle curve (vedi *Curve con numerazione ufficiale*). Per provare senza console, `npm run demo` avvia il ricevitore insieme a un simulatore di gara.
+Per l'ingegnere AI crea le **tue** chiavi gratuite e inseriscile nell'app: vedi [Le tue chiavi API](#le-tue-chiavi-api). Al primo avvio l'app scarica i nomi ufficiali delle curve (vedi *Curve con numerazione ufficiale*). Per provare senza console, `npm run demo` avvia il ricevitore insieme a un simulatore di gara.
 
 ## Configurare il gioco
 
@@ -48,12 +48,30 @@ La dashboard funziona con il solo Node.js. Ingegnere AI e voce usano alcune aggi
 | Funzione | Cosa serve | Come |
 |---|---|---|
 | Dashboard, calcoli di strategia, coach delle curve, energia, Storico, avvisi a voce delle regole | niente | — |
-| Risposte alle tue domande | chiave gratuita **Gemini** e/o **Groq** | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) · [console.groq.com/keys](https://console.groq.com/keys), da incollare in **Radio → impostazioni** |
+| Risposte alle tue domande | la **tua** chiave gratuita **Gemini** e/o **Groq** (vedi [Le tue chiavi API](#le-tue-chiavi-api)) | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) · [console.groq.com/keys](https://console.groq.com/keys) |
 | Analisi di ogni giro, decisioni di strategia, debrief | **Claude Code** collegato al tuo abbonamento Claude (consigliato), altrimenti Gemini/Groq | [claude.com/claude-code](https://claude.com/claude-code): l'app trova da sola il comando `claude` |
-| Push-to-talk con un tasto del volante | **ffmpeg** e la chiave Groq (trascrizione) | macOS `brew install ffmpeg` · Windows `winget install Gyan.FFmpeg` · Linux `sudo apt install ffmpeg` |
+| Push-to-talk con un tasto del volante | **ffmpeg** e la tua chiave Groq (trascrizione) | macOS `brew install ffmpeg` · Windows `winget install Gyan.FFmpeg` · Linux `sudo apt install ffmpeg` |
 | Trascrizione senza internet (riserva) | whisper.cpp e il modello (~575 MB) | `npm run setup-whisper` |
 | Voce dell'ingegnere | la voce di sistema | macOS `say`, voci di Windows, Linux `speech-dispatcher`/`espeak-ng` (`sudo apt install speech-dispatcher espeak-ng`) |
 | Voce AI naturale (facoltativa) | Mac con Apple Silicon, Python 3 | `npm run setup-voce` (Qwen3-TTS, ~1,5 GB, in locale) |
+
+## Le tue chiavi API
+
+**Pit Wall non contiene nessuna chiave API.** Ognuno crea le sue chiavi gratuite e le inserisce nella propria copia dell'app. Le chiavi sono personali: non condividerle e non pubblicare mai il tuo `settings.json`.
+
+Senza chiavi funzionano comunque dashboard, calcoli di strategia, coach delle curve, energia, Storico e avvisi a voce delle regole. Le chiavi servono solo per l'ingegnere AI:
+
+| Chiave | A cosa serve | Costo | Dove si crea |
+|---|---|---|---|
+| **Gemini** (Google) | risposte alle tue domande; riserva per analisi, strategia e debrief | gratuita (piano free) | [aistudio.google.com/apikey](https://aistudio.google.com/apikey), accedi con un account Google → *Create API key* |
+| **Groq** | trascrizione delle domande a voce; riserva per tutto il resto | gratuita (piano free) | [console.groq.com/keys](https://console.groq.com/keys), crea un account → *Create API Key* |
+| **Claude Code** (facoltativo) | analisi del giro, decisioni di strategia e debrief migliori | usa **il tuo** abbonamento Claude, senza chiave API | installa [Claude Code](https://claude.com/claude-code) e accedi una volta con `claude` nel terminale |
+
+**Dove inserirle:** nella dashboard apri il pannello **Radio** → **Ingegnere: chiave, modello e voce**, incolla la chiave in *Chiave Gemini* o *Chiave Groq* e premi **Salva**. In alternativa avvia Pit Wall con le variabili d'ambiente `GEMINI_API_KEY` e `GROQ_API_KEY`.
+
+**Dove restano:** solo in `settings.json`, nella cartella di Pit Wall sul tuo computer. Non vengono mai inviate al browser né altrove, se non al servizio a cui appartengono, e `settings.json` è escluso da git.
+
+**Limiti:** i piani gratuiti hanno limiti al giorno e al minuto per account (ognuno ha i suoi). Pit Wall conta le richieste e passa a un altro modello quando uno è esaurito; i conteggi sono in Radio → impostazioni. I limiti li decidono Google e Groq e possono cambiare.
 
 ## Privacy
 

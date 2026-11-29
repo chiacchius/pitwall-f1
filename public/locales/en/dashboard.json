@@ -660,7 +660,6 @@
   "Dati energia non disponibili per questa vettura (telemetria riservata dal giocatore).": "Energy data not available for this car (telemetry restricted by the player).",
   "Dashboard, strategia, coach delle curve e Storico": "Dashboard, strategy, corner coach and History",
   "Risposte dell'ingegnere alle domande": "Engineer answers to your questions",
-  "chiave gratuita Gemini o Groq in Radio → impostazioni": "free Gemini or Groq key in Radio → settings",
   "Analisi di ogni giro e decisioni di strategia con l'AI": "AI lap analysis and strategy calls",
   "Claude Code, oppure una chiave Gemini o Groq": "Claude Code, or a Gemini or Groq key",
   "Domande a voce con un tasto del volante": "Voice questions with a wheel button",
@@ -671,5 +670,6 @@
   "Nomi ufficiali delle curve": "Official corner names",
   "si scaricano al prossimo avvio con internet": "downloaded on the next start with internet",
   "Voce AI naturale (facoltativa)": "Natural AI voice (optional)",
-  "Su questo computer": "On this computer"
+  "Su questo computer": "On this computer",
+  "la tua chiave gratuita Gemini o Groq (si crea in un minuto) in Radio → impostazioni": "your own free Gemini or Groq key (takes a minute to create) in Radio → settings"
 }
