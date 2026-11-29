@@ -1,0 +1,32 @@
+{
+  "name": "pitwall-f1",
+  "version": "1.0.0",
+  "description": "Race-engineer dashboard and AI race engineer for F1 25 UDP telemetry (2025 and 2026 Season Pack formats). Italian and English.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node start.js",
+    "serve": "node server/index.js",
+    "demo": "node tools/demo.js",
+    "sim": "node tools/simulator.js",
+    "import": "node tools/import-recording.js",
+    "setup-whisper": "node tools/setup-whisper.js",
+    "setup-voce": "sh tools/tts/setup.sh",
+    "setup-voice": "sh tools/tts/setup.sh",
+    "test": "node --test --test-concurrency=1 --test-timeout=200000 tests/*.test.js",
+    "test:fast": "node --test --test-timeout=200000 tests/*.test.js"
+  },
+  "license": "MIT",
+  "keywords": [
+    "f1",
+    "f1-25",
+    "telemetry",
+    "udp",
+    "race-engineer",
+    "sim-racing",
+    "dashboard"
+  ]
+}

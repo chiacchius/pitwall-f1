@@ -1,0 +1,18 @@
+# dati personali e locali: non vanno mai nel repository
+settings.json
+quote-modelli.json
+pitwall.db
+pitwall.db-*
+backups/
+recordings/*
+!recordings/.gitkeep
+models/
+data/tracks.json
+*.log
+
+# sistema / editor
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storico · Pit Wall</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231A1F26'/><rect x='3' y='3' width='4' height='4' fill='%23E8ECF1'/><rect x='9' y='9' width='4' height='4' fill='%23E8ECF1'/><rect x='9' y='3' width='4' height='4' fill='%23434C58'/><rect x='3' y='9' width='4' height='4' fill='%23434C58'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/storico.css">
+</head>
+<body class="storico">
+  <a class="skip" href="#view">Vai al contenuto</a>
+  <header class="topbar st-top">
+    <a class="brand" href="#/" aria-label="Storico: tutti i weekend">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Pit wall</span>
+      <span class="brand-sub">Storico</span>
+    </a>
+    <nav class="crumbs" aria-label="Percorso"><ol id="crumbs"></ol></nav>
+    <div class="topbar-controls">
+      <a class="btn" href="#/dati" title="Spazio, copie di sicurezza, registrazioni, note ed eliminazioni">Dati</a>
+      <a class="btn" href="./" title="Torna alla telemetria in tempo reale">Dashboard live</a>
+    </div>
+  </header>
+
+  <main id="view" class="st-main" tabindex="-1" aria-live="polite"></main>
+
+  <script type="module" src="js/storico/main.js"></script>
+</body>
+</html>

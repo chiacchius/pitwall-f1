@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pit Wall</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231A1F26'/><rect x='3' y='3' width='4' height='4' fill='%23E8ECF1'/><rect x='9' y='9' width='4' height='4' fill='%23E8ECF1'/><rect x='9' y='3' width='4' height='4' fill='%23434C58'/><rect x='3' y='9' width='4' height='4' fill='%23434C58'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/energy.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" aria-label="Pit Wall">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Pit wall</span>
+    </div>
+    <div class="session-info" id="sessionInfo"></div>
+    <div class="flag-banner" id="flagBanner" hidden></div>
+    <div class="listening" id="listening" hidden><span class="rec-dot" aria-hidden="true"></span><span id="listeningText">Ti ascolto</span></div>
+    <div class="topbar-controls">
+      <button class="btn" id="btnFocusMe" type="button" hidden>Torna al mio pilota</button>
+      <a class="btn" href="storico.html" target="_blank" rel="noopener" title="Weekend salvati: sessioni, giri, curve ed energia">Storico</a>
+      <label class="sr" for="langSel">Lingua</label>
+      <select class="btn lang-sel" id="langSel" title="Lingua dell'app e dell'ingegnere"></select>
+      <button class="btn" id="btnKeys" type="button" title="Scorciatoie da tastiera (?)" aria-label="Scorciatoie da tastiera">?</button>
+      <button class="btn" id="btnLayout" type="button" title="Riporta pannelli e dimensioni alla disposizione iniziale">Ripristina layout</button>
+      <button class="btn toggle" id="btnRadio" type="button" aria-pressed="false" title="Acceso: l'ingegnere dice a voce anche avvisi, strategia e consigli. Spento: solo l'analisi di fine giro e le risposte alle tue domande">Avvisi a voce</button>
+      <button class="btn toggle rec" id="btnRecord" type="button" aria-pressed="false" title="Salva i pacchetti grezzi in recordings/ per rivederli dopo">Registra</button>
+      <div class="link-status" id="linkStatus" role="status"><span class="dot"></span><span class="label">Connessione…</span></div>
+    </div>
+  </header>
+
+  <main class="wall split col" data-split="wall">
+    <div class="split row" data-split="top">
+      <section class="panel tower" data-pane="tower" aria-label="Classifica in tempo reale">
+        <div class="panel-head">
+          <h2>Classifica</h2>
+          <div class="seg" role="group" aria-label="Distacco mostrato">
+            <button type="button" data-gap="interval" aria-pressed="true">Intervallo</button>
+            <button type="button" data-gap="leader" aria-pressed="false">Dal leader</button>
+          </div>
+        </div>
+        <div class="tower-scroll">
+          <table class="timing" id="timing">
+            <thead>
+              <tr>
+                <th class="c-pos" scope="col">Pos</th>
+                <th class="c-drv" scope="col" colspan="2">Pilota</th>
+                <th class="c-gap" scope="col" id="gapHead">Intervallo</th>
+                <th class="c-time" scope="col">Ultimo</th>
+                <th class="c-time" scope="col">Migliore</th>
+                <th class="c-sec" scope="col">Settori</th>
+                <th class="c-tyre" scope="col">Gomma</th>
+                <th class="c-num" scope="col" title="Soste ai box">Box</th>
+                <th class="c-ers" scope="col">ERS</th>
+                <th class="c-flags" scope="col"><span class="sr">Stato</span></th>
+              </tr>
+            </thead>
+            <tbody id="timingBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="split col" data-split="focus">
+        <section class="panel car" data-pane="car">
+          <div class="panel-head"><h2>Vettura seguita</h2></div>
+          <div class="panel-content car-body" id="carPanel" aria-live="off"></div>
+        </section>
+        <section class="panel analysis" data-pane="analysis">
+          <div class="panel-head tabs-head">
+            <div class="tabs" role="tablist" aria-label="Analisi">
+            <button role="tab" type="button" data-tab="trace" aria-selected="true">Telemetria</button>
+            <button role="tab" type="button" data-tab="lapreport" aria-selected="false">Analisi</button>
+            <button role="tab" type="button" data-tab="corners" aria-selected="false">Curve</button>
+            <button role="tab" type="button" data-tab="energy" aria-selected="false">Energia</button>
+            <button role="tab" type="button" data-tab="race" aria-selected="false">Passo</button>
+            <button role="tab" type="button" data-tab="laps" aria-selected="false">Giri</button>
+            <button role="tab" type="button" data-tab="chart" aria-selected="false">Posizioni</button>
+            <button role="tab" type="button" data-tab="tyresets" aria-selected="false">Set gomme</button>
+            <button role="tab" type="button" data-tab="setup" aria-selected="false">Assetto</button>
+            <button role="tab" type="button" data-tab="results" aria-selected="false">Risultati</button>
+            <button role="tab" type="button" data-tab="debug" aria-selected="false">Diagnostica</button>
+            </div>
+            <div class="tab-tools" id="traceTools">
+              <label for="refSelect" class="sr">Confronta con</label>
+              <select id="refSelect" title="Riferimento per il confronto">
+                <option value="own">Confronta: mio best</option>
+                <option value="session">Confronta: best sessione</option>
+                <option value="last">Confronta: ultimo giro</option>
+              </select>
+            </div>
+          </div>
+          <div class="tab-body" data-body="trace">
+            <canvas id="traceCanvas" aria-label="Velocità, acceleratore, freno e delta sul giro"></canvas>
+          </div>
+          <div class="tab-body" data-body="lapreport" hidden></div>
+          <div class="tab-body" data-body="corners" hidden></div>
+          <div class="tab-body" data-body="energy" hidden></div>
+          <div class="tab-body race-body" data-body="race" hidden>
+            <div id="raceInfo"></div>
+            <canvas id="paceCanvas" aria-label="Tempo sul giro, giro per giro"></canvas>
+            <canvas id="gapCanvas" aria-label="Distacchi da chi è davanti e dietro"></canvas>
+          </div>
+          <div class="tab-body" data-body="laps" hidden></div>
+          <div class="tab-body" data-body="chart" hidden><canvas id="chartCanvas" aria-label="Posizioni giro per giro"></canvas></div>
+          <div class="tab-body" data-body="tyresets" hidden></div>
+          <div class="tab-body" data-body="setup" hidden></div>
+          <div class="tab-body" data-body="results" hidden></div>
+          <div class="tab-body" data-body="debug" hidden></div>
+        </section>
+      </div>
+
+      <div class="split col" data-split="side">
+        <section class="panel map-panel" data-pane="map">
+          <div class="panel-head"><h2>Tracciato</h2><span class="muted" id="mapNote"></span></div>
+          <canvas id="mapCanvas" aria-label="Mappa del tracciato con le vetture"></canvas>
+        </section>
+        <section class="panel" data-pane="tyres">
+          <div class="panel-head"><h2>Gomme</h2><span class="muted">superficie · usura</span></div>
+          <div class="panel-content" id="tyresPanel"></div>
+        </section>
+        <section class="panel" data-pane="damage">
+          <div class="panel-head"><h2>Danni e usura</h2><span class="muted" id="damageNote"></span></div>
+          <div class="panel-content" id="damagePanel"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="split row" data-split="bottom">
+      <section class="panel alerts-panel" data-pane="alerts">
+        <div class="panel-head"><h2>Ingegnere</h2><span class="muted" id="alertsFor"></span></div>
+        <ul class="alerts" id="alerts"></ul>
+      </section>
+      <section class="panel radio-panel" data-pane="radio">
+        <div class="panel-head"><h2>Radio</h2><span class="muted" id="radioNote"></span></div>
+        <div class="panel-content" id="radioPanel">
+          <div class="radio-status" id="radioStatus" role="status" aria-live="polite">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span class="radio-text" id="radioText">Connessione…</span>
+          </div>
+          <div class="vu" aria-hidden="true"><i id="vuBar"></i></div>
+          <div class="radio-actions">
+            <button class="btn toggle" type="button" id="micToggle" aria-pressed="false">Accendi microfono</button>
+            <button class="btn" type="button" id="pttBtn" title="Tieni premuto per parlare. Funziona anche la barra spaziatrice.">Tieni premuto per parlare</button>
+            <button class="btn" type="button" id="engStop" hidden>Zitto</button>
+          </div>
+          <p class="radio-hint" id="radioHint" hidden></p>
+          <p class="eng-status" id="engStatus" role="status" aria-live="polite"></p>
+          <form class="ask" id="askForm" autocomplete="off">
+            <label for="askInput" class="sr">Scrivi una domanda all'ingegnere</label>
+            <input id="askInput" type="text" maxlength="500" placeholder="Scrivi una domanda all'ingegnere…">
+            <button class="btn" type="submit">Chiedi</button>
+          </form>
+          <ol class="convo" id="convo" aria-label="Conversazione con l'ingegnere"></ol>
+          <details class="radio-settings" id="engSettings">
+            <summary>Ingegnere: chiave, modello e voce</summary>
+            <div class="rs-row"><span>Chiave Gemini (prima scelta)</span><span id="gemState">–</span></div>
+            <form class="keyform" id="gemForm" autocomplete="off">
+              <label for="gemInput" class="sr">Chiave API Gemini</label>
+              <input id="gemInput" type="password" placeholder="Incolla la chiave Gemini (AIza…)" spellcheck="false">
+              <button class="btn" type="submit">Salva</button>
+            </form>
+            <p class="muted keyhelp">Gratis su <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Gemini riceve tutti i dati della sessione; quando finisce le richieste risponde Groq. Sul piano gratuito Google usa domande e risposte per migliorare i suoi servizi.</p>
+            <label class="rs-row" for="gemModel"><span>Modello Gemini</span>
+              <select id="gemModel">
+                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+              </select></label>
+            <div class="rs-row"><span>Chiave Groq (voce e riserva)</span><span id="keyState">–</span></div>
+            <form class="keyform" id="keyForm" autocomplete="off">
+              <label for="keyInput" class="sr">Chiave API Groq</label>
+              <input id="keyInput" type="password" placeholder="Incolla la chiave (gsk_…)" spellcheck="false">
+              <button class="btn" type="submit">Salva</button>
+            </form>
+            <p class="muted keyhelp">La crei gratis su <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>. Resta su questo computer, in settings.json: la dashboard non la riceve mai.</p>
+            <label class="rs-row" for="engModel"><span>Modello Groq</span>
+              <select id="engModel">
+                <option value="openai/gpt-oss-20b">gpt-oss 20B (più veloce)</option>
+                <option value="openai/gpt-oss-120b">gpt-oss 120B (più accurato)</option>
+              </select></label>
+            <label class="rs-row" for="voiceEngine"><span>Motore della voce</span>
+              <select id="voiceEngine">
+                <option value="ai">Voce AI (Qwen3-TTS, Mac con Apple Silicon)</option>
+                <option value="mac">Voce di sistema</option>
+              </select></label>
+            <label class="rs-row" for="aiSpeaker"><span>Voce AI <span class="muted" id="aiVoiceState"></span></span>
+              <select id="aiSpeaker">
+                <option value="Aiden">Aiden</option>
+                <option value="Ryan">Ryan</option>
+                <option value="Dylan">Dylan</option>
+                <option value="Eric">Eric</option>
+                <option value="Uncle_Fu">Uncle Fu</option>
+                <option value="Serena">Serena</option>
+                <option value="Vivian">Vivian</option>
+              </select></label>
+            <label class="rs-row" for="engVoice"><span>Voce di sistema (riserva)</span><select id="engVoice"></select></label>
+            <p class="muted keyhelp" id="voiceHelp">Per una voce più naturale scarica gratis una voce italiana <b>Premium</b> o <b>Migliorata</b>: Impostazioni di Sistema → Accessibilità → Contenuti letti → Voce di sistema → Gestisci voci → Italiano. L'app la usa da sola entro un minuto.</p>
+            <div class="rs-row"><span>Prova</span><button class="linkbtn" type="button" id="engTestVoice">Ascolta la voce</button></div>
+            <label class="rs-row" for="voiceScope"><span>Cosa dice a voce</span>
+              <select id="voiceScope">
+                <option value="essenziale">Fine giro, risposte e cose gravi</option>
+                <option value="completo">Tutto (avvisi, strategia, consigli)</option>
+              </select></label>
+            <label class="rs-row" for="engAlerts"><span>Avvisi letti a voce (con "Tutto")</span><input type="checkbox" id="engAlerts"></label>
+            <label class="rs-row" for="engClaude" title="Usa il tuo abbonamento Claude tramite Claude Code installato su questo computer (nessuna chiave API). Se non risponde, passano Gemini e Groq."><span>Analisi di fine giro e debrief con Claude Sonnet</span><span><span class="muted" id="claudeState"></span> <input type="checkbox" id="engClaude"></span></label>
+            <label class="rs-row" for="engAiAnalysis" title="A ogni giro l'ingegnere risponde alle sue domande su guida e strategia, con i numeri verificati"><span>Analisi di ogni giro con l'AI</span><input type="checkbox" id="engAiAnalysis"></label>
+            <label class="rs-row" for="engAiStrategy" title="Il modello decide la strategia a ogni giro e nei momenti decisivi, usando i calcoli dell'app"><span>Strategia decisa dall'AI</span><input type="checkbox" id="engAiStrategy"></label>
+            <div class="rs-row"><span>Whisper locale (riserva)</span><span id="localStt">–</span></div>
+            <div class="rs-row"><span>Richieste di oggi</span><span id="modelUse">–</span></div>
+          </details>
+          <details class="radio-settings" id="radioSettings">
+            <summary>Tasto, modalità e microfono</summary>
+            <div class="rs-row"><span>Tasto sul volante</span><span><b id="voiceButton">–</b> <button class="linkbtn" type="button" id="voiceLearn">Cambia</button></span></div>
+            <label class="rs-row" for="voiceMode"><span>Modalità</span>
+              <select id="voiceMode">
+                <option value="hold">Tieni premuto</option>
+                <option value="toggle">Premi per iniziare e finire</option>
+              </select></label>
+            <label class="rs-row" for="voiceDevice"><span>Microfono</span><select id="voiceDevice"></select></label>
+            <div class="radio-clip" id="radioClip" hidden>
+              <span>Ultima registrazione <span class="muted" id="clipInfo"></span></span>
+              <audio controls preload="none" id="clipAudio"></audio>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="panel feed-panel" data-pane="feed">
+        <div class="panel-head"><h2>Direzione gara</h2>
+          <label class="check"><input type="checkbox" id="feedAll"> Tutti gli eventi</label>
+        </div>
+        <ol class="feed" id="feed"></ol>
+      </section>
+      <section class="panel" data-pane="strategy">
+        <div class="panel-head"><h2>Strategia</h2><span class="muted" id="strategyNote"></span></div>
+        <div class="panel-content" id="strategyPanel"></div>
+      </section>
+      <section class="panel" data-pane="weather">
+        <div class="panel-head"><h2>Meteo</h2><span class="muted" id="weatherNote"></span></div>
+        <div class="panel-content" id="weatherPanel"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="waiting" id="waiting" hidden>
+    <div class="waiting-card">
+      <h1>In attesa della telemetria</h1>
+      <p>L'app è pronta e ascolta sulla porta UDP <strong id="wPort">20777</strong>. Configura il gioco così:</p>
+      <ol>
+        <li>Sulla console o sul PC apri F1 25 → <em>Opzioni</em> → <em>Impostazioni</em> → <em>Impostazioni telemetria</em>.</li>
+        <li><em>Telemetria UDP</em>: Sì · <em>Modalità broadcast</em>: No.</li>
+        <li><em>Indirizzo IP UDP</em>: <strong id="wIp">IP di questo computer</strong> · <em>Porta UDP</em>: <strong id="wPort2">20777</strong>.</li>
+        <li><em>Frequenza invio UDP</em>: 20 o 30 Hz · <em>Formato UDP</em>: 2026 (con il 2026 Season Pack) oppure 2025.</li>
+        <li>Per vedere anche i dati degli altri giocatori online, loro devono avere <em>La tua telemetria</em> su Pubblica.</li>
+      </ol>
+      <p class="muted" id="wHint">Console e computer devono essere sulla stessa rete (se il gioco è su questo PC usa 127.0.0.1). Per provare senza console: <code>npm run sim</code>.</p>
+      <p class="muted" id="wOther"></p>
+      <div id="wLobby" hidden></div>
+      <div id="wSetup" hidden></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
