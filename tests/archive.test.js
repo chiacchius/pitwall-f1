@@ -227,7 +227,10 @@ describe('weekend simulato (prove, qualifica, gara)', () => {
       assert.ok(e.laps >= 1 && e.avgDeployedJ > 0, JSON.stringify(e)); // con 4 giri e una sosta resta almeno un giro pulito
     }
     assert.equal(laps.length, 3);
-    for (const l of laps) assert.ok(l.bestLapMs > 0 && l.avgLapMs >= l.bestLapMs && l.validLaps >= 1, JSON.stringify(l));
+    // la media esclude i giri con i box: su una macchina lenta la qualifica simulata può avere solo giri di
+    // uscita e rientro, e allora la media manca (giusto così); se c'è, non è mai sotto il giro migliore
+    for (const l of laps) assert.ok(l.bestLapMs > 0 && (l.avgLapMs == null || l.avgLapMs >= l.bestLapMs) && l.validLaps >= 1, JSON.stringify(l));
+    assert.ok(laps.some((l) => l.avgLapMs != null), `nessuna sessione con una media: ${JSON.stringify(laps)}`);
     assert.equal((await get('/weekends/inesistente')).status, 404);
   });
 
