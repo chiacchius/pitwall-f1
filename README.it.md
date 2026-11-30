@@ -348,6 +348,7 @@ tools/simulator.js  simulatore di gara che invia pacchetti reali
 ## Note
 
 - Licenza [MIT](LICENSE). Per contribuire: [CONTRIBUTING.md](CONTRIBUTING.md).
+- Pit Wall è stato sviluppato con l'aiuto dell'intelligenza artificiale (Claude Code, di Anthropic), usata come assistente di programmazione: progetto, codice, test e documentazione sono stati scritti insieme a lei, poi verificati e provati in pista.
 - Nelle partite online, per gli altri giocatori con *La tua telemetria* su Riservata il gioco azzera carburante, ERS e danni: la dashboard mostra `–`.
 - Il valore "margine carburante" è quello del display del volante: positivo significa carburante in avanzo a fine gara.
 - Le soglie degli avvisi (es. gomme sopra 115 °C, usura oltre 60/75%) si possono cambiare in `public/js/alerts.js`.
